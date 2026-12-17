@@ -1,17 +1,34 @@
-# lab2
+# lab2 – Рецепти (TheMealDB)
 
-A new Flutter project.
+Flutter апликација за рецепти што ги користи податоците од
+[TheMealDB](https://www.themealdb.com/api.php).
 
-## Getting Started
+## Што може
 
-This project is a starting point for a Flutter application.
+- **Категории** – картички со име, слика и краток опис за секоја категорија,
+  со пребарување по име (`categories.php`).
+- **Јадења од категорија** – grid со слика и име на секое јадење
+  (`filter.php?c={category}`), со пребарување во избраната категорија
+  (`search.php?s={query}`, резултатите се филтрираат по категорија).
+- **Детален рецепт** – слика, име, категорија и потекло, состојки со мерки,
+  инструкции и YouTube линк ако постои (`lookup.php?i={id}`).
+- **Рандом рецепт на денот** – копче во AppBar на почетниот екран
+  (`random.php`).
 
-A few resources to get you started if this is your first Flutter project:
+## Структура
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+lib/
+├── main.dart            # MaterialApp и рутите: /, /meals, /details, /random
+├── models/              # MealCategory, Meal, Ingredient (+ fromJson)
+├── services/            # ApiService – сите повици кон TheMealDB
+├── screens/             # home (категории), meals (јадења), details (рецепт)
+└── widgets/             # картички, поле за пребарување, приказ на рецепт…
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Стартување
+
+```
+flutter pub get
+flutter run
+```
